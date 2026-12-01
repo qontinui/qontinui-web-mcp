@@ -1,14 +1,16 @@
 # qontinui-web-mcp
 
-MCP (Model Context Protocol) server for the Qontinui web platform. Enables AI assistants to create and manage visual automation configurations through the Qontinui API.
+MCP (Model Context Protocol) server for the Qontinui web platform (`qontinui-web`). It lets AI assistants manage the platform's projects, workflows, states, transitions, variables and executions through the Qontinui API.
+
+Qontinui is a **software factory**: AI agents develop software autonomously and in parallel against a digital twin of the software-development process, governed by served policy, gates and evidence. `qontinui-web` is the factory's web platform, and this server is the agent-facing door to its project and configuration API. The workflow and state configurations it manages are the model-based GUI-automation format that Qontinui started from; the [`qontinui`](https://github.com/qontinui/qontinui) library is the only repo that still does GUI automation itself.
 
 ## Features
 
 - **Project Management**: Create, read, update, delete projects
-- **Workflow Development**: Build and modify automation workflows
-- **State Management**: Define UI states with identifying images
+- **Workflow Development**: Build and modify workflows
+- **State and Transition Management**: Define states (with identifying images), transitions and variables
 - **Configuration Import/Export**: Full configuration management
-- **Capture Sessions**: Record user actions for workflow learning
+- **Capture Sessions**: Record user actions and learn workflows from them
 - **Execution Control**: Trigger and monitor automation runs
 
 ## Installation
@@ -26,8 +28,8 @@ Set environment variables for the Qontinui API:
 # Development (local)
 export QONTINUI_API_URL="http://localhost:8000"
 
-# Production (AWS)
-export QONTINUI_API_URL="http://qontinui-prod-py.eba-km2u4s23.eu-central-1.elasticbeanstalk.com"
+# Production
+export QONTINUI_API_URL="https://api.qontinui.io"
 
 # Authentication (obtain from Qontinui web app)
 export QONTINUI_ACCESS_TOKEN="your-jwt-token"
@@ -114,6 +116,12 @@ Add to your project's `.mcp.json`:
 - `list_images` - List images in project
 - `delete_image` - Remove image from project
 
+### Transitions, variables and capture sessions
+- `create_transition`, `update_transition`, `delete_transition`, `list_transitions`
+- `create_variable`, `get_variable`, `update_variable`, `delete_variable`, `list_variables`, `get_variable_history`
+- `create_capture_session`, `add_capture_action`, `complete_capture_session`, `get_capture_session`, `list_capture_sessions`
+- `generate_workflow_from_capture`, `list_learned_workflows`, `approve_learned_workflow`
+
 ### Execution
 - `execute_workflow` - Run workflow on connected runner
 - `get_execution_status` - Check execution progress
@@ -145,7 +153,7 @@ This MCP server communicates with the Qontinui backend API:
 | Environment | URL |
 |-------------|-----|
 | Development | `http://localhost:8000` |
-| Production | `http://qontinui-prod-py.eba-km2u4s23.eu-central-1.elasticbeanstalk.com` |
+| Production | `https://api.qontinui.io` |
 
 ## License
 
