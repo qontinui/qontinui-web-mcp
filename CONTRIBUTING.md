@@ -31,8 +31,8 @@ This repository follows these conventions:
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- Format with `ruff format src/`, lint with `ruff check src/` (configured in `pyproject.toml`), type-check with `mypy src/` (strict mode, configured in `pyproject.toml`), and test with `pytest` (the suite is in `tests/`). All four are Poetry dev dependencies, so run them through `poetry run`. The README's Development section has the exact commands.
-- This repository has no CI workflow, so nothing checks a pull request automatically: run those four checks yourself before opening one. `pre-commit run --all-files` runs `ruff check --fix` and generic file checks (YAML, JSON, TOML, merge conflicts, large files, debug statements), but not `ruff format`, mypy or the tests.
+- Format with `ruff format src/`, lint with `ruff check src/` (configured in `pyproject.toml`), type-check with `mypy src/` (strict mode, configured in `pyproject.toml`), and test with `pytest` (the suite is in `tests/`). All three tools (ruff, mypy, pytest) are Poetry dev dependencies, so run them through `poetry run`. The README's Development section has the exact commands.
+- This repository has no CI workflow, so nothing checks a pull request automatically: run those four checks yourself before opening one. `poetry run pre-commit run --all-files` runs `ruff check --fix` and generic file checks (YAML, JSON, TOML, merge conflicts, large files, debug statements), but not `ruff format`, mypy or the tests.
 
 ## Submitting a change
 
