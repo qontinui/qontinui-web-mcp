@@ -119,7 +119,7 @@ Add to your project's `.mcp.json`:
 ### Transitions, variables and capture sessions
 - `create_transition`, `update_transition`, `delete_transition`, `list_transitions`
 - `create_variable`, `get_variable`, `update_variable`, `delete_variable`, `list_variables`, `get_variable_history`
-- `create_capture_session`, `add_capture_action`, `complete_capture_session`, `get_capture_session`, `list_capture_sessions`
+- `create_capture_session`, `add_capture_action`, `upload_capture_screenshot`, `complete_capture_session`, `get_capture_session`, `list_capture_sessions`
 - `generate_workflow_from_capture`, `list_learned_workflows`, `approve_learned_workflow`
 
 ### Execution
